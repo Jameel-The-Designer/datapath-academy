@@ -1,6 +1,6 @@
 # DataPath Academy
 
-A self-paced, offline-first website that takes an absolute beginner from zero to a genuinely strong Python data analyst — six weeks, thirty daily sessions, three real projects, no accounts, no server, no API keys.
+A self-paced, offline-first website that takes an absolute beginner from zero to a genuinely strong Python data analyst — twelve weeks, sixty daily sessions, one real project every week, no accounts, no server, no API keys.
 
 ## How to use it
 
@@ -21,9 +21,9 @@ Open the deployed link in your phone's browser, then use "Add to Home Screen" (i
 ## What's inside
 
 - **Dashboard** — streak, hours logged, and a "continue where you left off" shortcut.
-- **Curriculum** — the full six-week, thirty-day map. Each day unlocks once the previous one is complete.
+- **Curriculum** — the full twelve-week, sixty-day map. Each day unlocks once the previous one is complete.
 - **Session player** — a 1–3 hour session timer, a short lesson, a language-skill exercise, a project-prep exercise, and an end-of-day quiz with instant scoring and a full mistake breakdown.
-- **Projects** — three real projects (unlocking after Weeks 2, 4, and 6), each with mock data, a background/purpose brief, links to real datasets online, a live in-browser Python code editor, and a **"Generate AI feedback prompt"** button that builds a complete, ready-to-paste prompt for ChatGPT/Claude/any chatbot — full project context included, with zero API calls made by this site itself.
+- **Projects** — one real project at the end of every week (12 total), each with mock data, a background/purpose brief, links to real datasets online, a live in-browser Python code editor, and a **"Generate AI feedback prompt"** button that builds a complete, ready-to-paste prompt for ChatGPT/Claude/any chatbot — full project context included, with zero API calls made by this site itself.
 - **Resources** — curated links to official docs and free real-world datasets.
 - **Settings** — name, theme, default session length, tour replay, and progress export/import (important: progress lives only in the browser's local storage — export a backup occasionally).
 
@@ -36,4 +36,4 @@ Open the deployed link in your phone's browser, then use "Add to Home Screen" (i
 
 ## Extending the curriculum
 
-Weeks live in `js/curriculum/week1.js` … `week6.js`, each pushing a week object onto `window.DPA.CURRICULUM`. Projects live in `js/projects-data.js`. Adding Week 7+ is just adding another `weekN.js` file with the same shape and a new `<script>` tag on each HTML page.
+Weeks live in `js/curriculum/week1.js` … `week12.js`, each pushing a week object onto `window.DPA.CURRICULUM`. Projects live in `js/projects-data.js`. Adding Week 13+ is just adding another `weekN.js` file with the same shape and a new `<script>` tag on each HTML page.

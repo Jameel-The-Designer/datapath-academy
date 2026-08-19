@@ -10,7 +10,7 @@
     const stats = DPA.CurriculumHelpers.progressStats();
     document.getElementById("welcome-sub").textContent =
       stats.completedDays === 0
-        ? "Six weeks, thirty days, three real projects — starting from absolute zero. Let's begin."
+        ? "Twelve weeks, sixty days, one real project every week — starting from absolute zero. Let's begin."
         : `${stats.completedDays} of ${stats.totalDays} days complete. Keep the streak alive.`;
 
     renderStats(stats, state);
@@ -93,10 +93,10 @@
     container.innerHTML =
       html +
       `<div class="week-row is-locked" style="opacity:0.5;">
-        <div class="week-num">7+</div>
+        <div class="week-num">13+</div>
         <div>
-          <h4 style="margin:0;">Beyond Week 6</h4>
-          <p style="margin:4px 0 0;font-size:0.88rem;">Advanced pandas on messy real data, SQL for analysts, statistics fundamentals, and a capstone — then branch into R, SQL-first tools, or BI platforms. Coming after the core path.</p>
+          <h4 style="margin:0;">Beyond Week 12</h4>
+          <p style="margin:4px 0 0;font-size:0.88rem;">SQL for analysts, deeper statistics, and your choice of BI tools (Power BI, Tableau) or other languages like R — all made easier by the Python foundation you'll have built. Coming after the core path.</p>
         </div>
         <div class="text-faint" style="font-size:0.85rem;">Roadmap</div>
       </div>`;

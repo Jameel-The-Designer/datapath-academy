@@ -6,7 +6,7 @@
    execution keeps working offline too, once it's been used once online.
    ========================================================================== */
 
-const CACHE_VERSION = "dpa-v2";
+const CACHE_VERSION = "dpa-v3";
 const PRECACHE = [
   "./",
   "index.html",
@@ -41,9 +41,21 @@ const PRECACHE = [
   "js/curriculum/week4.js",
   "js/curriculum/week5.js",
   "js/curriculum/week6.js",
-  "data/p2_inventory.csv",
-  "data/p3_sales.csv",
-  "data/p3_stores.csv",
+  "js/curriculum/week7.js",
+  "js/curriculum/week8.js",
+  "js/curriculum/week9.js",
+  "js/curriculum/week10.js",
+  "js/curriculum/week11.js",
+  "js/curriculum/week12.js",
+  "data/p7_inventory.csv",
+  "data/p8_orders.csv",
+  "data/p9_customers_messy.csv",
+  "data/p10_regional_sales.csv",
+  "data/p11_sales.csv",
+  "data/p11_stores.csv",
+  "data/p12_transactions.csv",
+  "data/p12_stores.csv",
+  "data/p12_products.csv",
   "icons/icon.svg",
   "icons/icon-192.png",
   "icons/icon-512.png",

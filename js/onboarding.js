@@ -20,7 +20,7 @@ DPA.Onboarding = (function () {
     },
     {
       title: "Weekly projects",
-      body: `<p>Every couple of weeks, a real <strong>Project</strong> unlocks — built entirely around the skills you've just practiced. Each one ships with mock data, a clear background and purpose, and links to real datasets online if you want more practice.</p>
+      body: `<p>At the end of every week, a real <strong>Project</strong> unlocks — built entirely around the skills you've just practiced. Each one ships with mock data, a clear background and purpose, and links to real datasets online if you want more practice.</p>
              <p>When you finish one, use the <strong>"Generate AI feedback prompt"</strong> button — it builds a complete, ready-to-paste prompt (with full project context) for ChatGPT, Claude, or any AI chatbot, so you get real feedback without this site needing any API key at all.</p>`,
     },
     {

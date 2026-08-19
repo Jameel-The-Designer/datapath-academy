@@ -1,260 +1,239 @@
-/* DataPath Academy — Week 6: Aggregation, Merging & Visualization */
+/* DataPath Academy — Week 6: NumPy Foundations */
 window.DPA = window.DPA || {};
 window.DPA.CURRICULUM = window.DPA.CURRICULUM || [];
 
 DPA.CURRICULUM.push({
   week: 6,
   id: "w6",
-  title: "Aggregation, Merging & Visualization",
-  theme: "Summarize, combine, and visualize — turn raw rows into real insight.",
+  title: "NumPy Foundations",
+  theme: "Move from plain Python to fast, vectorized numeric computing.",
   days: [
     {
-      id: "w6d1", day: 1, title: "groupby()",
-      objective: "Summarize data by category — the single most powerful pandas operation for analysts.",
+      id: "w6d1", day: 1, title: "Why NumPy? Arrays vs Lists",
+      objective: "Understand what NumPy arrays are and why analysts use them instead of plain lists.",
       lesson: [
-        { h: "Split, apply, combine", p: "groupby() splits your data into groups by a column, applies a function to each group, then combines the results — the core idea behind almost every summary you'll ever build.", code: `df.groupby("category")["revenue"].sum()` },
-        { h: "Multiple stats at once", p: ".agg(['sum', 'mean', 'count']) computes several statistics per group in a single call instead of three separate lines." },
-        { h: "Grouping by multiple columns", p: "df.groupby(['store', 'category']) groups by the combination of both columns at once." }
+        { h: "The problem with lists for numbers", p: "Lists weren't built for math: [1,2,3] * 2 repeats the list instead of doubling every value, and adding two lists with + concatenates them instead of adding element-by-element. NumPy arrays fix both of these.", code: `lst = [1, 2, 3]\nprint(lst * 2)  # [1, 2, 3, 1, 2, 3] — not what you want!` },
+        { h: "Meet the array", p: "import numpy as np is the universal convention. np.array() turns a list into a NumPy array that supports fast, element-wise math directly, with no loop required.", code: `import numpy as np\nprices = np.array([199.99, 49.50, 899.00])\nprint(prices * 2)` },
+        { h: "Why NumPy is fast", p: "Under the hood, a NumPy array stores its data in one contiguous, fixed-type block of memory (unlike a Python list, which stores pointers to separately-scattered objects), and its operations run in optimized, compiled C code instead of the Python interpreter loop. For large datasets, this can be 10-100x faster than an equivalent Python for loop." },
+        { h: "Why this matters for pandas", p: "Every column of a pandas DataFrame is a NumPy array under the hood. Everything you learn this week — vectorized math, boolean masking, aggregation — transfers directly and is exactly what makes pandas fast and concise." }
       ],
       languageTask: {
-        title: "Total revenue by category",
-        prompt: "Group by category and sum revenue.",
-        starter: `import pandas as pd
-df = pd.DataFrame({
-    "category": ["Electronics", "Electronics", "Stationery", "Stationery", "Home"],
-    "revenue": [259.00, 1899.00, 149.97, 89.00, 518.00],
-})
+        title: "Your first array",
+        prompt: "Convert a list of 5 prices to a NumPy array and print it along with its dtype.",
+        starter: `import numpy as np
+prices = [199.99, 49.50, 899.00, 12.75, 5.00]
+# convert to a numpy array called prices_arr, print it and its dtype
 `,
-        hint: "df.groupby('category')['revenue'].sum()",
-        solution: `import pandas as pd
-df = pd.DataFrame({
-    "category": ["Electronics", "Electronics", "Stationery", "Stationery", "Home"],
-    "revenue": [259.00, 1899.00, 149.97, 89.00, 518.00],
-})
-print(df.groupby("category")["revenue"].sum())`
+        hint: "np.array(prices) creates the array; .dtype shows what type it's storing.",
+        solution: `import numpy as np
+prices = [199.99, 49.50, 899.00, 12.75, 5.00]
+prices_arr = np.array(prices)
+print(prices_arr)
+print(prices_arr.dtype)`
       },
       projectPrepTask: {
-        title: "Multiple stats at once",
-        prompt: "Use .agg() to get sum, mean, and count of revenue per category in a single call.",
-        starter: `import pandas as pd
-df = pd.DataFrame({
-    "category": ["Electronics", "Electronics", "Stationery", "Stationery", "Home"],
-    "revenue": [259.00, 1899.00, 149.97, 89.00, 518.00],
-})
+        title: "List vs array multiplication",
+        prompt: "Increase every price in an array by 10% using a single multiplication.",
+        starter: `import numpy as np
+prices = np.array([100, 250, 75, 400])
+# increase every price by 10%
 `,
-        hint: "df.groupby('category')['revenue'].agg(['sum', 'mean', 'count'])",
-        solution: `import pandas as pd
-df = pd.DataFrame({
-    "category": ["Electronics", "Electronics", "Stationery", "Stationery", "Home"],
-    "revenue": [259.00, 1899.00, 149.97, 89.00, 518.00],
-})
-print(df.groupby("category")["revenue"].agg(["sum", "mean", "count"]))`
+        hint: "prices * 1.10 scales every element at once — no loop needed.",
+        solution: `import numpy as np
+prices = np.array([100, 250, 75, 400])
+new_prices = prices * 1.10
+print(new_prices)`
       },
       quiz: [
-        { type: "mcq", q: "groupby() follows the pattern of:", options: ["Sort, filter, drop", "Split the data into groups, apply a function to each, combine the results", "Read, write, close", "Import, export, delete"], answer: 1, explain: "This 'split-apply-combine' idea is the foundation of nearly every summary table." },
-        { type: "predict", q: "What does this print?", code: `import pandas as pd
-df = pd.DataFrame({"g": ["a", "a", "b"], "v": [10, 20, 5]})
-print(df.groupby("g")["v"].sum().to_dict())`, answer: "{'a': 30, 'b': 5}", explain: "Group 'a' has values 10+20=30, group 'b' has just 5." },
-        { type: "mcq", q: "df.groupby('col').agg(['sum','mean']) returns:", options: ["A single number", "Multiple summary statistics per group in one table", "An error — agg only accepts one function", "A plot"], answer: 1, explain: "agg() with a list computes each named statistic per group." }
+        { type: "mcq", q: "What's the standard alias used when importing NumPy?", options: ["import numpy as ny", "import numpy as np", "import np as numpy", "from numpy import *"], answer: 1, explain: "'np' is the near-universal convention you'll see in every codebase and tutorial." },
+        { type: "predict", q: "What does this print?", code: `lst = [1, 2, 3]\nprint(lst * 2)`, answer: "[1, 2, 3, 1, 2, 3]", explain: "Multiplying a plain Python list repeats it — it does not do element-wise math." },
+        { type: "mcq", q: "Why is NumPy typically much faster than an equivalent Python for loop for large numeric data?", options: ["It uses a completely different programming language file format", "Data is stored in contiguous, fixed-type memory and operations run in optimized compiled code, avoiding the overhead of the Python interpreter loop", "It's not actually faster", "It only appears faster because of caching"], answer: 1, explain: "This is the core architectural reason vectorized NumPy operations outperform manual loops, especially at scale." },
+        { type: "mcq", q: "Why do analysts prefer NumPy arrays over plain lists for numeric data?", options: ["Arrays support fast, element-wise math without writing a loop", "Lists can't store numbers", "Arrays are a built-in Python type with no import needed", "There's no real difference"], answer: 0, explain: "That single property — vectorized math — is why NumPy exists." }
       ]
     },
     {
-      id: "w6d2", day: 2, title: "pivot_table & value_counts",
-      objective: "Reshape data into cross-tab summaries and quickly count category frequencies.",
+      id: "w6d2", day: 2, title: "Array Creation, Shape & Indexing",
+      objective: "Create arrays multiple ways and access their contents precisely.",
       lesson: [
-        { h: "value_counts()", p: "The fastest way to answer 'how often does each value appear?' for a categorical column.", code: `df["category"].value_counts()` },
-        { h: "pivot_table()", p: "Like an Excel pivot table: pick a row grouping (index), a column grouping (columns), values to summarize, and an aggregation function.", code: `pd.pivot_table(df, index="store", columns="category", values="revenue", aggfunc="sum")` },
-        { h: "groupby vs pivot_table", p: "pivot_table is essentially groupby with the result reshaped into a grid — most useful when you're comparing two grouping dimensions at once." }
+        { h: "Creation helpers", p: "np.arange(20) builds a range like Python's range(), but as an array. np.zeros(5) and np.ones(5) build filled arrays — handy as starting points for building up results. np.linspace(0, 1, 5) gives 5 evenly-spaced values between 0 and 1.", code: `import numpy as np\narr = np.arange(10)\nprint(arr)` },
+        { h: ".shape, .ndim, and .size", p: ".shape tells you the dimensions as a tuple. .ndim tells you how many dimensions (1 for a plain array, 2 for a grid/matrix). .size gives the total element count. For a 2D array, .shape is (rows, columns)." },
+        { h: "1D indexing and slicing", p: "Works exactly like lists: arr[5], arr[-1], arr[5:10]. The key difference comes with 2D arrays." },
+        { h: "2D arrays — rows and columns", p: "A 2D array is indexed with a single set of brackets and a comma: arr[row, col] — not two separate bracket pairs. Use `:` alone to mean 'every row' or 'every column': arr[:, 1] selects the entire second column.", code: `grid = np.array([[1, 2], [3, 4], [5, 6]])\nprint(grid.shape)   # (3, 2)\nprint(grid[1, 0])   # 3\nprint(grid[:, 1])   # [2 4 6] — the whole second column` },
+        { h: "Why 2D arrays matter", p: "A 2D array is essentially a grid of numbers — rows and columns, just like a spreadsheet without the labels. This is conceptually a very short step away from a pandas DataFrame, which adds row/column labels on top of exactly this structure." }
       ],
       languageTask: {
-        title: "Count categories",
-        prompt: "Use value_counts() to see how often each category appears.",
-        starter: `import pandas as pd
-df = pd.DataFrame({"category": ["Electronics", "Stationery", "Electronics", "Home", "Electronics", "Stationery"]})
+        title: "Build and slice an array",
+        prompt: "Use np.arange to build the numbers 0–19, then slice out elements from index 5 up to (not including) 10.",
+        starter: `import numpy as np
+arr = np.arange(20)
+# slice elements from index 5 up to (not including) 10
 `,
-        hint: "df['category'].value_counts()",
-        solution: `import pandas as pd
-df = pd.DataFrame({"category": ["Electronics", "Stationery", "Electronics", "Home", "Electronics", "Stationery"]})
-print(df["category"].value_counts())`
+        hint: "arr[5:10]",
+        solution: `import numpy as np
+arr = np.arange(20)
+print(arr[5:10])`
       },
       projectPrepTask: {
-        title: "Build a pivot table",
-        prompt: "Pivot store vs category, showing total revenue in each cell.",
-        starter: `import pandas as pd
-df = pd.DataFrame({
-    "store": ["North", "North", "South", "South"],
-    "category": ["Electronics", "Stationery", "Electronics", "Stationery"],
-    "revenue": [1500, 300, 900, 450],
-})
+        title: "2D inventory grid",
+        prompt: "Build a 2D array of [price, qty] pairs for 3 products. Print its shape, then print the entire price column (column 0) using : slicing.",
+        starter: `import numpy as np
+inventory = np.array([[129.50, 2], [349.00, 1], [1899.00, 1]])
+# print the shape, then print the entire price column
 `,
-        hint: "pd.pivot_table(df, index='store', columns='category', values='revenue', aggfunc='sum')",
-        solution: `import pandas as pd
-df = pd.DataFrame({
-    "store": ["North", "North", "South", "South"],
-    "category": ["Electronics", "Stationery", "Electronics", "Stationery"],
-    "revenue": [1500, 300, 900, 450],
-})
-print(pd.pivot_table(df, index="store", columns="category", values="revenue", aggfunc="sum"))`
+        hint: "inventory.shape gives (rows, cols). inventory[:, 0] gets the whole first column.",
+        solution: `import numpy as np
+inventory = np.array([[129.50, 2], [349.00, 1], [1899.00, 1]])
+print(inventory.shape)
+print(inventory[:, 0])`
       },
       quiz: [
-        { type: "mcq", q: "df['col'].value_counts() returns:", options: ["The sum of a column", "How many times each unique value appears, sorted descending", "The average value", "A random sample"], answer: 1, explain: "It's the fastest first question to ask about any categorical column." },
-        { type: "mcq", q: "pd.pivot_table() is most similar to:", options: ["A for loop", "An Excel pivot table — reshaping data into a rows-by-columns summary grid", "A CSV file", "A boolean mask"], answer: 1, explain: "index becomes rows, columns becomes columns, values gets summarized by aggfunc." },
-        { type: "mcq", q: "In pivot_table, the aggfunc parameter controls:", options: ["Which rows to include", "How values are combined when multiple rows share the same row/column combo (e.g. sum, mean)", "The chart color", "The file format"], answer: 1, explain: "Without aggfunc, pandas wouldn't know how to collapse multiple matching rows into one cell." }
+        { type: "predict", q: "What does this print?", code: `import numpy as np\narr = np.arange(5)\nprint(arr)`, answer: "[0 1 2 3 4]", explain: "np.arange(5) produces 0 through 4, printed without commas." },
+        { type: "mcq", q: "What does .shape tell you about an array?", options: ["Its data type", "Its dimensions (rows, columns, etc.), as a tuple", "Its memory address", "Whether it's sorted"], answer: 1, explain: "For a 2D array, .shape returns (num_rows, num_cols)." },
+        { type: "mcq", q: "To access the element in row 2, column 1 of a 2D array called grid, you write:", options: ["grid[2, 1]", "grid(2, 1)", "grid.at(2,1)", "grid->2->1"], answer: 0, explain: "2D NumPy indexing uses a single pair of brackets with a comma inside." },
+        { type: "predict", q: "What does this print?", code: `import numpy as np\ngrid = np.array([[1, 2], [3, 4], [5, 6]])\nprint(grid[:, 1])`, answer: "[2 4 6]", explain: "The ':' means 'every row', and column index 1 selects the second column from each row." }
       ]
     },
     {
-      id: "w6d3", day: 3, title: "merge / join",
-      objective: "Combine two related datasets into one — essential for any real multi-table analysis.",
+      id: "w6d3", day: 3, title: "Vectorized Operations & Broadcasting",
+      objective: "Apply math across entire arrays at once, and combine arrays of different shapes with broadcasting.",
       lesson: [
-        { h: "Why data lives in multiple tables", p: "Real datasets are often split — sales in one file, store or product details in another — just like tables in a SQL database. Joining them is a core analyst skill." },
-        { h: "pd.merge()", p: "pd.merge(df1, df2, on='key_column') joins on a shared column. how='inner' keeps only matches (default), how='left' keeps every row from the first table.", code: `pd.merge(sales, products, on="product_id", how="left")` },
-        { h: "The classic gotcha", p: "Mismatched key values — typos, different casing, extra whitespace — silently drop rows during a merge. Always compare row counts before and after." }
+        { h: "Element-wise math", p: "Two same-shaped arrays combine element-by-element automatically — no loop required. This applies to +, -, *, /, and more.", code: `import numpy as np\na = np.array([1, 2, 3])\nb = np.array([10, 20, 30])\nprint(a + b)` },
+        { h: "Broadcasting", p: "NumPy can combine an array with a single number (or a smaller-shaped array) by conceptually 'stretching' it across every element — this is called broadcasting, and it's what lets `prices * 1.10` work without needing an array of 1.10s the same length as prices." },
+        { h: "Broadcasting rules (a quick intuition)", p: "Two shapes are compatible for broadcasting if, comparing dimensions from the right, they're either equal or one of them is 1. A single number broadcasts against anything. A (3,) array broadcasts against a (3,2) array's rows. If shapes are genuinely incompatible, NumPy raises a clear ValueError rather than guessing." },
+        { h: "Comparisons produce boolean arrays", p: "arr > 8 doesn't error — it returns an array of True/False, one per element, the exact same shape as the original. This sets up tomorrow's boolean masking, arguably the single most useful NumPy pattern for data analysis.", code: `import numpy as np\narr = np.array([5, 10, 15])\nprint(arr > 8)  # [False  True  True]` }
       ],
       languageTask: {
-        title: "Merge two small tables",
-        prompt: "Merge a sales table with a products table on product_id.",
-        starter: `import pandas as pd
-sales = pd.DataFrame({"product_id": [1, 2, 1, 3], "qty": [2, 1, 1, 4]})
-products = pd.DataFrame({"product_id": [1, 2, 3], "name": ["Mouse", "Keyboard", "Notebook"]})
+        title: "Compute revenue per product",
+        prompt: "Given parallel arrays of prices and quantities, compute revenue element-wise.",
+        starter: `import numpy as np
+prices = np.array([129.50, 349.00, 1899.00])
+quantities = np.array([2, 1, 1])
+# compute revenue for each product
 `,
-        hint: "pd.merge(sales, products, on='product_id')",
-        solution: `import pandas as pd
-sales = pd.DataFrame({"product_id": [1, 2, 1, 3], "qty": [2, 1, 1, 4]})
-products = pd.DataFrame({"product_id": [1, 2, 3], "name": ["Mouse", "Keyboard", "Notebook"]})
-merged = pd.merge(sales, products, on="product_id")
-print(merged)`
+        hint: "prices * quantities multiplies matching positions together.",
+        solution: `import numpy as np
+prices = np.array([129.50, 349.00, 1899.00])
+quantities = np.array([2, 1, 1])
+revenue = prices * quantities
+print(revenue)`
       },
       projectPrepTask: {
-        title: "Left join to catch missing matches",
-        prompt: "Use how='left' and spot a product_id in sales that has no match in products — its name will show as NaN.",
-        starter: `import pandas as pd
-sales = pd.DataFrame({"product_id": [1, 2, 9], "qty": [2, 1, 3]})
-products = pd.DataFrame({"product_id": [1, 2, 3], "name": ["Mouse", "Keyboard", "Notebook"]})
+        title: "Apply a blanket discount",
+        prompt: "Broadcast a single discount rate across an entire price array to get the discounted prices.",
+        starter: `import numpy as np
+prices = np.array([250, 899, 45, 1200])
+discount = 0.15
 `,
-        hint: "pd.merge(sales, products, on='product_id', how='left')",
-        solution: `import pandas as pd
-sales = pd.DataFrame({"product_id": [1, 2, 9], "qty": [2, 1, 3]})
-products = pd.DataFrame({"product_id": [1, 2, 3], "name": ["Mouse", "Keyboard", "Notebook"]})
-merged = pd.merge(sales, products, on="product_id", how="left")
-print(merged)`
+        hint: "prices * (1 - discount) applies the same discount to every element.",
+        solution: `import numpy as np
+prices = np.array([250, 899, 45, 1200])
+discount = 0.15
+discounted = prices * (1 - discount)
+print(discounted)`
       },
       quiz: [
-        { type: "mcq", q: "pd.merge(df1, df2, on='key') combines two DataFrames based on:", options: ["Row position only", "Matching values in a shared key column", "Alphabetical order", "File size"], answer: 1, explain: "It works just like a SQL join — matching on the key column's values." },
-        { type: "mcq", q: "how='left' in a merge means:", options: ["Keep only rows that match in both", "Keep all rows from the left DataFrame, filling unmatched right-side values with NaN", "Keep only the left DataFrame's columns", "Reverse the column order"], answer: 1, explain: "Left joins are the safest default when you don't want to silently lose rows." },
-        { type: "mcq", q: "Before trusting a merge result, an analyst should always:", options: ["Assume it's correct", "Check row counts before/after to catch unexpectedly dropped or duplicated rows", "Delete the original DataFrames", "Skip validation to save time"], answer: 1, explain: "Silent row loss from mismatched keys is one of the most common real-world merge bugs." }
+        { type: "predict", q: "What does this print?", code: `import numpy as np\na = np.array([1, 2, 3])\nb = np.array([10, 20, 30])\nprint(a + b)`, answer: "[11 22 33]", explain: "Element-wise addition: 1+10, 2+20, 3+30." },
+        { type: "mcq", q: "Broadcasting lets you combine:", options: ["Only two arrays of the exact same shape", "An array with a single number (or compatible smaller array) without writing a loop", "Strings with numbers", "Only 1D arrays"], answer: 1, explain: "Broadcasting 'stretches' the smaller operand to match, so `arr * 2` just works." },
+        { type: "predict", q: "What does this print?", code: `import numpy as np\narr = np.array([5, 10, 15])\nprint(arr > 8)`, answer: "[False True True]", explain: "5 is not > 8, but 10 and 15 both are — comparisons return a boolean array." },
+        { type: "mcq", q: "If two array shapes are genuinely incompatible for broadcasting, what happens?", options: ["NumPy silently returns garbage results", "NumPy raises a clear ValueError", "Python crashes with no message", "NumPy automatically resizes one array by deleting elements"], answer: 1, explain: "NumPy is explicit about broadcasting failures rather than silently producing wrong results." }
       ]
     },
     {
-      id: "w6d4", day: 4, title: "Visualization Basics with matplotlib",
-      objective: "Turn a DataFrame into a chart — the moment analysis becomes communication.",
+      id: "w6d4", day: 4, title: "Aggregations",
+      objective: "Summarize entire arrays with a single function call.",
       lesson: [
-        { h: "The basics", p: "import matplotlib.pyplot as plt, then plt.bar(), plt.plot(), plt.hist(), or plt.scatter() depending on what you're showing.", code: `import matplotlib.pyplot as plt
-plt.bar(["A", "B"], [10, 20])
-plt.title("Example")
-plt.show()` },
-        { h: "Always label your chart", p: "plt.title(), plt.xlabel(), plt.ylabel() — a chart without labels tells no story to anyone but you." },
-        { h: "Choosing the right chart", p: "bar: compare categories. line: show a trend over time. hist: show a distribution. scatter: show the relationship between two numeric variables." }
+        { h: "Core aggregations", p: ".sum(), .mean(), .min(), .max(), .std() (standard deviation) summarize an entire array in one call — no loop, no accumulator pattern needed.", code: `import numpy as np\nprices = np.array([129.50, 349.00, 1899.00])\nprint(prices.mean())` },
+        { h: "Aggregating along an axis (2D arrays)", p: "For a 2D array, you can aggregate the whole thing, or just one direction: `.sum(axis=0)` sums down each column; `.sum(axis=1)` sums across each row. Getting axis=0 vs axis=1 backwards is a very common early mistake — axis=0 collapses rows (giving one result per column), axis=1 collapses columns (giving one result per row)." },
+        { h: "argmin() and argmax()", p: ".argmax() returns the *index* of the largest value (not the value itself) — useful when you need to know 'which product' had the highest price, not just what the highest price was: `prices[prices.argmax()]` gets you both." },
+        { h: "Rounding results", p: "Aggregation results are often long floats. round(value, 2) or an f-string format spec (:.2f) keeps output readable, exactly like Week 1's money formatting." }
       ],
       languageTask: {
-        title: "Bar chart of revenue by category",
-        prompt: "Plot a bar chart of revenue by category, with a title and axis labels.",
-        starter: `import pandas as pd
-import matplotlib.pyplot as plt
-
-df = pd.DataFrame({
-    "category": ["Electronics", "Stationery", "Home"],
-    "revenue": [3500, 420, 890],
-})
+        title: "Summarize prices",
+        prompt: "Compute the mean, max, and min of a prices array.",
+        starter: `import numpy as np
+prices = np.array([129.50, 349.00, 1899.00, 45.00, 899.00])
 `,
-        hint: "plt.bar(df['category'], df['revenue']), then plt.title/xlabel/ylabel, then plt.show().",
-        solution: `import pandas as pd
-import matplotlib.pyplot as plt
-
-df = pd.DataFrame({
-    "category": ["Electronics", "Stationery", "Home"],
-    "revenue": [3500, 420, 890],
-})
-plt.bar(df["category"], df["revenue"])
-plt.title("Revenue by Category")
-plt.xlabel("Category")
-plt.ylabel("Revenue (R)")
-plt.show()`
+        hint: ".mean(), .max(), .min() are methods on the array itself.",
+        solution: `import numpy as np
+prices = np.array([129.50, 349.00, 1899.00, 45.00, 899.00])
+print(prices.mean())
+print(prices.max())
+print(prices.min())`
       },
       projectPrepTask: {
-        title: "Line chart of a trend",
-        prompt: "Plot daily sales over 7 days as a line chart with markers and labeled axes.",
-        starter: `import matplotlib.pyplot as plt
-days = ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"]
-sales = [1200, 950, 1800, 700, 1400, 2100, 300]
+        title: "Find which product has the highest price",
+        prompt: "Given parallel arrays of names and prices, use argmax() to find and print the name of the most expensive product.",
+        starter: `import numpy as np
+names = np.array(["Mouse", "Keyboard", "Monitor"])
+prices = np.array([129.50, 349.00, 1899.00])
 `,
-        hint: "plt.plot(days, sales, marker='o')",
-        solution: `import matplotlib.pyplot as plt
-days = ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"]
-sales = [1200, 950, 1800, 700, 1400, 2100, 300]
-plt.plot(days, sales, marker="o")
-plt.title("Daily Sales")
-plt.xlabel("Day")
-plt.ylabel("Sales (R)")
-plt.show()`
+        hint: "prices.argmax() gives the index of the highest price; use that index on names.",
+        solution: `import numpy as np
+names = np.array(["Mouse", "Keyboard", "Monitor"])
+prices = np.array([129.50, 349.00, 1899.00])
+top_index = prices.argmax()
+print(names[top_index], prices[top_index])`
       },
       quiz: [
-        { type: "mcq", q: "Which chart type is best for comparing revenue across categories?", options: ["Bar chart", "Scatter plot only", "Pie of pies", "None — use a table"], answer: 0, explain: "Bar charts make comparing discrete category totals immediately obvious." },
-        { type: "mcq", q: "Which chart type best shows a trend over time (e.g. daily sales)?", options: ["Bar chart only", "Line chart", "Histogram", "Box plot exclusively"], answer: 1, explain: "Line charts make the direction and shape of change over time easy to read." },
-        { type: "mcq", q: "A chart without a title or axis labels is a problem because:", options: ["Python will throw an error", "matplotlib requires labels to run", "It fails to communicate what the data actually shows to anyone else", "Charts need labels to save correctly"], answer: 2, explain: "An unlabeled chart is technically valid code but useless communication." }
+        { type: "predict", q: "What does this print?", code: `import numpy as np\narr = np.array([2, 4, 6, 8, 10])\nprint(arr.mean())`, answer: "6.0", explain: "(2+4+6+8+10)/5 = 6.0." },
+        { type: "mcq", q: "For a 2D array, .sum(axis=0) gives you:", options: ["One total sum for the whole array", "One sum per column (collapsing down the rows)", "One sum per row (collapsing across the columns)", "The same result as .sum(axis=1) always"], answer: 1, explain: "axis=0 collapses along rows, producing one result per column — a common point of confusion worth memorizing carefully." },
+        { type: "mcq", q: "What does .argmax() return, as opposed to .max()?", options: ["The same thing as .max()", "The index of the largest value, not the value itself", "The average value", "The number of elements"], answer: 1, explain: "arr[arr.argmax()] would give you back the actual max value — argmax() alone gives you its position." }
       ]
     },
     {
-      id: "w6d5", day: 5, title: "Putting It Together + Week 6 Wrap-Up",
-      objective: "Run a mini end-to-end analysis: load, clean, group, merge, visualize.",
+      id: "w6d5", day: 5, title: "Week 6 Wrap-Up — A Numeric Snapshot",
+      objective: "Combine array creation, vectorized math, and aggregation into one complete numeric analysis.",
       lesson: [
-        { h: "The full analyst workflow", p: "Load → inspect → clean → analyze (filter/group/merge) → visualize → conclude. This exact sequence is what this week's project asks you to run on real data." },
-        { h: "Six weeks, one straight line", p: "Variables & types → control flow & functions → files & data structures → NumPy → pandas → aggregation, merging & visualization. Every step fed directly into the next." }
+        { h: "Week 6 recap", p: "Array creation, shape & indexing, vectorized operations & broadcasting, and aggregations — together, this is the foundation everything else in NumPy (and pandas, later) builds on. Next week goes deeper on boolean masking specifically, since it's the single most important pattern for filtering data." }
       ],
       languageTask: {
-        title: "Mini end-to-end analysis",
-        prompt: "Compute revenue, group by category, and print the top-performing category.",
-        starter: `import pandas as pd
-df = pd.DataFrame({
-    "category": ["Electronics", "Stationery", "Electronics", "Home", "Stationery"],
-    "price": [349.00, 49.99, 1899.00, 259.00, 89.00],
-    "qty": [1, 5, 1, 2, 3],
-})
+        title: "Full numeric snapshot",
+        prompt: "Given a week of daily sales, compute the total, the average, the best day's value, and which day (by position) had the best day.",
+        starter: `import numpy as np
+daily_sales = np.array([1200, 950, 1800, 700, 1400, 2100, 300])
+days = np.array(["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"])
 `,
-        hint: "Compute revenue, then df.groupby('category')['revenue'].sum().sort_values(ascending=False), then take .index[0].",
-        solution: `import pandas as pd
-df = pd.DataFrame({
-    "category": ["Electronics", "Stationery", "Electronics", "Home", "Stationery"],
-    "price": [349.00, 49.99, 1899.00, 259.00, 89.00],
-    "qty": [1, 5, 1, 2, 3],
-})
-df["revenue"] = df["price"] * df["qty"]
-by_category = df.groupby("category")["revenue"].sum().sort_values(ascending=False)
-print(by_category)
-print("Top category:", by_category.index[0])`
+        hint: "Use .sum(), .mean(), .max(), and .argmax() together with the days array.",
+        solution: `import numpy as np
+daily_sales = np.array([1200, 950, 1800, 700, 1400, 2100, 300])
+days = np.array(["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"])
+total = daily_sales.sum()
+average = daily_sales.mean()
+best_day_index = daily_sales.argmax()
+print(f"Total: {total}, Average: {average:.2f}")
+print(f"Best day: {days[best_day_index]} with {daily_sales[best_day_index]}")`
       },
       projectPrepTask: {
-        title: "Practice writing an insight summary",
-        prompt: "This week's project ends with a written summary of findings. Practice the pattern: print one sentence naming the top category and its value using an f-string.",
-        starter: `top_cat = "Electronics"
-top_value = 2248.00
-# print one sentence summarizing this finding
+        title: "Preview: 2D data with a reorder flag",
+        prompt: "This week's project uses a small 2D array representing [price, qty, reorder_level] for 3 products. Use column slicing and a comparison to find which products need reordering (qty < reorder_level).",
+        starter: `import numpy as np
+# columns: price, qty, reorder_level
+inventory = np.array([
+    [129.50, 4, 10],
+    [349.00, 25, 5],
+    [899.00, 2, 8],
+])
 `,
-        hint: `f"{top_cat} was the top-performing category, generating R{top_value:.2f} in total revenue."`,
-        solution: `top_cat = "Electronics"
-top_value = 2248.00
-print(f"{top_cat} was the top-performing category, generating R{top_value:.2f} in total revenue.")`
+        hint: "inventory[:, 1] grabs the whole qty column; inventory[:, 2] grabs reorder_level.",
+        solution: `import numpy as np
+inventory = np.array([
+    [129.50, 4, 10],
+    [349.00, 25, 5],
+    [899.00, 2, 8],
+])
+qty = inventory[:, 1]
+reorder_level = inventory[:, 2]
+needs_reorder = qty < reorder_level
+print(needs_reorder)`
       },
       quiz: [
-        { type: "mcq", q: "The typical end-to-end analyst workflow in pandas is:", options: ["Plot first, then load data", "Load → inspect → clean → analyze (filter/group/merge) → visualize → conclude", "Only visualize, skip cleaning", "Delete missing rows without checking them first"], answer: 1, explain: "Skipping the inspect/clean steps is how bad numbers make it into a final report." },
-        { type: "predict", q: "What does this print?", code: `import pandas as pd
-df = pd.DataFrame({"cat": ["a", "b", "a"], "val": [10, 5, 20]})
-result = df.groupby("cat")["val"].sum()
-print(result["a"])`, answer: "30", explain: "Group 'a' contains 10 and 20, which sum to 30." },
-        { type: "mcq", q: "Why does a good analysis end with a written summary, not just a chart?", options: ["Charts are illegal without text", "A summary translates the data into a clear takeaway a non-technical reader can act on", "It's required by pandas", "It replaces the need for accurate data"], answer: 1, explain: "The chart shows the data; the summary tells the reader what to do about it." }
+        { type: "mcq", q: "Which NumPy skill directly becomes 'filtering rows' in pandas next month?", options: ["Array creation", "Boolean masking (arr[condition])", "dtype checking", "Broadcasting only for strings"], answer: 1, explain: "df[df['col'] > x] in pandas is exactly this same pattern, applied to a labeled DataFrame." },
+        { type: "predict", q: "What does this print?", code: `import numpy as np\narr = np.array([10, 20, 30, 40])\nprint(arr.sum() / len(arr))`, answer: "25.0", explain: "(10+20+30+40)/4 = 25.0 — the same result you'd get from .mean()." },
+        { type: "mcq", q: "inventory[:, 1] selects:", options: ["Row 1 of every column", "Column 1 across every row", "The whole array", "Only the first element"], answer: 1, explain: "The ':' before the comma means 'every row'; the '1' after picks column index 1." }
       ]
     }
   ]
 });
 
 DPA.PROJECT_UNLOCKS = DPA.PROJECT_UNLOCKS || {};
-DPA.PROJECT_UNLOCKS[6] = "p3";
+DPA.PROJECT_UNLOCKS[6] = "p6";

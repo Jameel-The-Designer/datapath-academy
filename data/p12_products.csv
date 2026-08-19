@@ -1,0 +1,11 @@
+product_id,product_name,category,list_price,cost
+1,Wireless Mouse,Electronics,129.50,70.00
+2,Mechanical Keyboard,Electronics,349.00,190.00
+3,"27"" Monitor",Electronics,1899.00,1250.00
+4,Notebook A5,Stationery,49.99,22.00
+5,Pen Set,Stationery,89.00,40.00
+6,Desk Lamp,Home,259.00,140.00
+7,Desk Organizer,Home,149.00,75.00
+8,Bluetooth Speaker,Electronics,449.00,260.00
+9,Office Chair,Home,1899.00,1100.00
+10,Whiteboard,Stationery,349.00,180.00
