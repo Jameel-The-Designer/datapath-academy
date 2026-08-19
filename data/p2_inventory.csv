@@ -1,0 +1,26 @@
+product_id,name,category,price,stock_qty,reorder_level
+1,Wireless Mouse,Electronics,129.50,45,15
+2,Mechanical Keyboard,Electronics,349.00,12,10
+3,27" Monitor,Electronics,1899.00,3,5
+4,USB-C Hub,Electronics,249.00,30,10
+5,Webcam HD,Electronics,399.00,8,10
+6,Laptop Stand,Electronics,199.00,22,8
+7,Notebook A5,Stationery,49.99,120,30
+8,Pen Set,Stationery,89.00,60,20
+9,Desk Organizer,Home,149.00,18,10
+10,Desk Lamp,Home,259.00,9,10
+11,Whiteboard,Stationery,349.00,6,5
+12,Sticky Notes Pack,Stationery,29.99,200,50
+13,Bluetooth Speaker,Electronics,449.00,14,10
+14,Phone Stand,Electronics,79.00,55,20
+15,External SSD 1TB,Electronics,1299.00,7,5
+16,HDMI Cable 2m,Electronics,99.00,80,25
+17,Office Chair,Home,1899.00,4,5
+18,Filing Cabinet,Home,899.00,3,3
+19,Highlighter Set,Stationery,45.00,90,30
+20,Stapler,Stationery,59.00,40,15
+21,Desk Mat,Home,159.00,25,10
+22,Power Bank,Electronics,299.00,33,15
+23,Wireless Charger,Electronics,199.00,19,10
+24,Bookshelf,Home,1299.00,2,3
+25,Whiteboard Markers,Stationery,69.00,110,25

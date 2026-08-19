@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Projects — DataPath Academy</title>
+<meta name="description" content="Real weekly data analysis projects with mock datasets, external resources, and AI-reviewable submissions.">
+<link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#4f6df5">
+<link rel="icon" href="icons/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@600;700;800&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/tokens.css">
+<link rel="stylesheet" href="css/global.css">
+<link rel="stylesheet" href="css/components.css">
+<link rel="stylesheet" href="css/animations.css">
+</head>
+<body>
+<a href="#main" class="skip-link">Skip to content</a>
+<div id="app-nav"></div>
+
+<main id="main">
+  <div id="list-view">
+    <section class="section--tight">
+      <div class="container">
+        <span class="eyebrow">Real work, real datasets</span>
+        <h1 style="margin-top:8px;">Projects</h1>
+        <p class="lead">Every project unlocks once you've earned it. Each one ships with mock data, a clear brief, and a ready-made prompt to get real feedback from an AI chatbot.</p>
+      </div>
+    </section>
+    <section class="section--tight">
+      <div class="container grid" style="grid-template-columns:repeat(auto-fit,minmax(300px,1fr));" id="project-list"></div>
+    </section>
+  </div>
+
+  <div id="detail-view" style="display:none;">
+    <section class="section--tight">
+      <div class="container">
+        <a href="projects.html" class="nav__link" style="color:var(--accent);">← All projects</a>
+        <div id="detail-header" style="margin-top:16px;"></div>
+      </div>
+    </section>
+    <section class="section--tight" id="detail-body">
+      <div class="container" id="detail-content"></div>
+    </section>
+  </div>
+
+  <div id="locked-detail-view" style="display:none;">
+    <section class="section">
+      <div class="container text-center">
+        <h1 id="locked-title"></h1>
+        <p class="lead" id="locked-desc" style="margin-inline:auto;"></p>
+        <a href="curriculum.html" class="btn btn--primary" style="margin-top:20px;">Back to curriculum</a>
+      </div>
+    </section>
+  </div>
+</main>
+
+<div id="app-footer"></div>
+
+<script src="js/storage.js"></script>
+<script src="js/theme.js"></script>
+<script src="js/curriculum/week1.js"></script>
+<script src="js/curriculum/week2.js"></script>
+<script src="js/curriculum/week3.js"></script>
+<script src="js/curriculum/week4.js"></script>
+<script src="js/curriculum/week5.js"></script>
+<script src="js/curriculum/week6.js"></script>
+<script src="js/curriculum-helpers.js"></script>
+<script src="js/projects-data.js"></script>
+<script src="js/code-runner.js"></script>
+<script src="js/prompt-generator.js"></script>
+<script src="js/app.js"></script>
+<script src="js/app-projects.js"></script>
+</body>
+</html>

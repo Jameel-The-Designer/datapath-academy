@@ -1,0 +1,96 @@
+/* ==========================================================================
+   DataPath Academy — Design Tokens
+   Single source of truth for colour, spacing, type, motion.
+   ========================================================================== */
+
+:root {
+  /* ---- Brand ---- */
+  --brand-h: 231;
+  --accent: #4f6df5;
+  --accent-hover: #3a54e0;
+  --accent-soft: #eaedff;
+  --accent-soft-dark: #1b2040;
+  --good: #1a9c6b;
+  --good-soft: #e2f7ee;
+  --warn: #c8770a;
+  --warn-soft: #fdf1de;
+  --bad: #d13b3b;
+  --bad-soft: #fbe6e6;
+
+  /* ---- Light theme (default) ---- */
+  --bg: #f7f8fb;
+  --bg-elevated: #ffffff;
+  --bg-sunken: #eef0f6;
+  --border: #e1e4ee;
+  --border-strong: #c8cce0;
+  --text: #14162b;
+  --text-muted: #565b7a;
+  --text-faint: #8a8fb0;
+  --code-bg: #1c1e2e;
+  --code-text: #e8eaf7;
+  --shadow-color: 231 30% 20%;
+
+  /* ---- Type ---- */
+  --font-display: "Sora", "Segoe UI", system-ui, sans-serif;
+  --font-body: "Inter", "Segoe UI", system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", "Consolas", "SFMono-Regular", monospace;
+
+  /* ---- Spacing scale ---- */
+  --sp-1: 4px;
+  --sp-2: 8px;
+  --sp-3: 12px;
+  --sp-4: 16px;
+  --sp-5: 24px;
+  --sp-6: 32px;
+  --sp-7: 48px;
+  --sp-8: 64px;
+  --sp-9: 96px;
+
+  /* ---- Radius ---- */
+  --radius-sm: 6px;
+  --radius-md: 12px;
+  --radius-lg: 20px;
+  --radius-pill: 999px;
+
+  /* ---- Motion ---- */
+  --ease: cubic-bezier(0.22, 1, 0.36, 1);
+  --dur-fast: 140ms;
+  --dur-med: 260ms;
+  --dur-slow: 420ms;
+
+  /* ---- Layout ---- */
+  --content-max: 1180px;
+  --nav-h: 64px;
+}
+
+:root[data-theme="dark"] {
+  --bg: #0e1020;
+  --bg-elevated: #171a2e;
+  --bg-sunken: #0a0c18;
+  --border: #2a2e4a;
+  --border-strong: #3c4166;
+  --text: #eef0fb;
+  --text-muted: #a8adc9;
+  --text-faint: #6d7295;
+  --accent-soft: #1b2040;
+  --code-bg: #0a0c18;
+  --code-text: #dfe3f7;
+  --shadow-color: 231 60% 3%;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #0e1020;
+    --bg-elevated: #171a2e;
+    --bg-sunken: #0a0c18;
+    --border: #2a2e4a;
+    --border-strong: #3c4166;
+    --text: #eef0fb;
+    --text-muted: #a8adc9;
+    --text-faint: #6d7295;
+    --accent-soft: #1b2040;
+    --code-bg: #0a0c18;
+    --code-text: #dfe3f7;
+    --shadow-color: 231 60% 3%;
+  }
+}
